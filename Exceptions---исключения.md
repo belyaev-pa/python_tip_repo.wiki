@@ -17,32 +17,31 @@ except KeyError:
 это позволит избежать ошибок при отладке, а так же ваш код будет более понятен
 На данный момент мне удалось найти 2 случая, когда реально нужно отлавливать Exception:
 
-1. при реализации демона на python, нужно выводить трейсбек в сислог, что бы понять
-почему ваш демон упал (приведу код для python2):
-``` python
-try:
-  self.run()
-except Exception as err:
-  syslog.syslog(syslog.LOG_ERR, 
-                'Произошла ошибка при вызове функции run демона. Traceback:')
-  syslog.syslog(syslog.LOG_ERR, '-' * 100)
-  ex_type, ex, tb = sys.exc_info()    
-  for obj in traceback.extract_tb(tb):
+1. при реализации демона на python, нужно выводить трейсбек в сислог, что бы понять почему ваш демон упал (приведу код для python2):
+  ``` python
+  try:
+    self.run()
+  except Exception as err:
     syslog.syslog(syslog.LOG_ERR, 
-                  'Файл: {}, строка: {}, вызов: {}'.format(obj[0], obj[1], obj[2]))
-    syslog.syslog(syslog.LOG_ERR, '----->>>  {}'.format(obj[3]))
-  syslog.syslog(syslog.LOG_ERR, 'Ошибка: {}.'.format(err))
-  syslog.syslog(syslog.LOG_ERR, '-' * 100)
-```
-в python 3 нет необходимости вызывать sys.exc_info() для получения объекта traceback 
-объект traceback включен в экземпляр объекта exception, поэтому его можно получить так:
-``` python
-tb = err.__traceback__
-```
-а записать его можно так: 
-``` python
-raise Exception("Произошла ошибка").with_traceback(traceback_obj)
-```
+                  'Произошла ошибка при вызове функции run демона. Traceback:')
+    syslog.syslog(syslog.LOG_ERR, '-' * 100)
+    ex_type, ex, tb = sys.exc_info()    
+    for obj in traceback.extract_tb(tb):
+      syslog.syslog(syslog.LOG_ERR, 
+                    'Файл: {}, строка: {}, вызов: {}'.format(obj[0], obj[1], obj[2]))
+      syslog.syslog(syslog.LOG_ERR, '----->>>  {}'.format(obj[3]))
+    syslog.syslog(syslog.LOG_ERR, 'Ошибка: {}.'.format(err))
+    syslog.syslog(syslog.LOG_ERR, '-' * 100)
+  ```
+  в python 3 нет необходимости вызывать sys.exc_info() для получения объекта traceback 
+  объект traceback включен в экземпляр объекта exception, поэтому его можно получить так:
+  ``` python
+  tb = err.__traceback__
+  ```
+  а записать его можно так: 
+  ``` python
+  raise Exception("Произошла ошибка").with_traceback(traceback_obj)
+  ```
 2. второй кейс, при проектировании Rest API , 
 во вьюхе при выполнении логики нужно отлавливать 
 любой fuck up кода и вызывать отправлять ответ серверу с кодом ошибки
