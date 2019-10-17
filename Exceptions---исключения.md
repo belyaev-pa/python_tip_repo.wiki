@@ -18,7 +18,7 @@ except KeyError:
 На данный момент мне удалось найти 2 случая, когда реально нужно отлавливать Exception:
 
 1. при реализации демона на python, нужно выводить трейсбек в сислог, что бы понять почему ваш демон упал (приведу код для python2):
-  ``` python
+``` python
   try:
     self.run()
   except Exception as err:
@@ -33,12 +33,11 @@ except KeyError:
     syslog.syslog(syslog.LOG_ERR, 'Ошибка: {}.'.format(err))
     syslog.syslog(syslog.LOG_ERR, '-' * 100)
   ```
-  в python 3 нет необходимости вызывать sys.exc_info() для получения объекта traceback 
-  объект traceback включен в экземпляр объекта exception, поэтому его можно получить так:
-  ``` python
+в python 3 нет необходимости вызывать sys.exc_info() для получения объекта traceback 
+  объект traceback включен в экземпляр объекта exception, поэтому его можно получить так:``` python
   tb = err.__traceback__
   ```
-  а записать его можно так: 
+а записать его можно так: 
   ``` python
   raise Exception("Произошла ошибка").with_traceback(traceback_obj)
   ```
