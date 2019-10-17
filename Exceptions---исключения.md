@@ -34,7 +34,8 @@ except KeyError:
     syslog.syslog(syslog.LOG_ERR, '-' * 100)
   ```
 в python 3 нет необходимости вызывать sys.exc_info() для получения объекта traceback 
-  объект traceback включен в экземпляр объекта exception, поэтому его можно получить так:``` python
+  объект traceback включен в экземпляр объекта exception, поэтому его можно получить так:
+``` python
   tb = err.__traceback__
   ```
 а записать его можно так: 
